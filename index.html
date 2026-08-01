@@ -1,33 +1,141 @@
-<!-- Static Aesthetic Background -->
-<div class="static-bg"></div>
-
-<!-- Animation Containers -->
-<div id="hearts-container"></div>
-<div id="ribbons-container"></div>
-
-<!-- Memories Section (Add this inside your main app-container) -->
-<section id="memories-section" class="glass-panel">
-    <h2 class="gradient-text">Our Memories</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Surprise Pro - Ujjain & Akarsh</title>
     
-    <div class="friend-selector">
-        <label for="friend-select">Choose a Friend:</label>
-        <select id="friend-select">
-            <option value="akarsh">Akarsh</option>
-            <option value="rahul">Rahul</option>
-            <!-- [FILL: Add more friends here] -->
-        </select>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Static Aesthetic Background -->
+    <div class="static-bg"></div>
+
+    <!-- Animation Containers for Hearts and Ribbons -->
+    <div id="hearts-container"></div>
+    <div id="ribbons-container"></div>
+    
+    <!-- Custom Heart Cursor -->
+    <div id="custom-cursor"></div>
+
+    <!-- Music Player (Hidden initially) -->
+    <div id="music-player" class="glass-panel hidden">
+        <audio id="bg-music" loop>
+            <!-- Exact Audio File Name Added Here -->
+            <source src="AQOS2ulR1QI375JXXb-OHYK52Kr6Ahai8DTRoYwFQfc6rAwmOQNn1Z_p9-VWNjqPErK6kKKZ1ZkByck_x0orHNuJ7tfROUUKdGL6ygM.mp3" type="audio/mpeg">
+        </audio>
+        <button id="play-pause-btn" class="music-btn"><i class="fas fa-play"></i></button>
+        <button id="mute-btn" class="music-btn"><i class="fas fa-volume-up"></i></button>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+        <div class="visualizer">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </div>
     </div>
 
-    <div class="memory-display">
-        <!-- [FILL: Default main picture below] -->
-        <img id="memory-image" src="assets/default-pic.jpg" alt="Memory" class="hero-image visible-on-load">
+    <!-- Main Container -->
+    <main id="app-container">
         
-        <!-- Audio player for Memories -->
-        <audio id="memory-audio" loop>
-            <!-- [FILL: Default background music below] -->
-            <source src="assets/default-music.mp3" type="audio/mpeg">
-        </audio>
-        
-        <button id="play-memory-music" class="btn primary-btn mt-2">Play Memory Music</button>
-    </div>
-</section>
+        <!-- PAGE 1: Loading Screen -->
+        <section id="page-1" class="page active">
+            <div class="loading-content">
+                <div class="heart-pulse">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="loading-bar-container">
+                    <div class="loading-bar" id="loading-bar"></div>
+                </div>
+                <h2 class="loading-text">Loading Magic...</h2>
+            </div>
+            <div id="floating-hearts-container"></div>
+        </section>
+
+        <!-- PAGE 2: Hero Section -->
+        <section id="page-2" class="page">
+            <div class="hero-content glass-panel">
+                <div class="photo-wrapper">
+                    <!-- EXACT UPLOADED IMAGE NAME ADDED HERE -->
+                    <img src="ChatGPT Image Aug 2, 2026, 12_26_44 AM.png" alt="Ujjain and Akarsh" class="hero-image visible-on-load">
+                    <div class="photo-glow"></div>
+                </div>
+                
+                <h1 class="gradient-text">LAST ONE, PROMISE 💜</h1>
+                
+                <div class="typewriter-container">
+                    <p id="typewriter-text"></p>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="btn-yes" class="btn primary-btn">YES</button>
+                    <button id="btn-no" class="btn secondary-btn">NO</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: Celebration After YES -->
+        <section id="page-3" class="page">
+            <canvas id="fireworks-canvas"></canvas>
+            <div class="celebration-content">
+                <div class="heart-explosion" id="heart-explosion"></div>
+                <div class="celebration-text-wrapper glass-panel">
+                    <h1 class="huge-text gradient-text">Friends Forever</h1>
+                    <h2 class="names-text">Ujjain <span class="heart-icon">❤️</span> Akarsh</h2>
+                    <button id="go-to-gallery" class="btn primary-btn mt-2">See Our Memories <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: Memories Gallery -->
+        <section id="page-4" class="page">
+            <section id="memories-section" class="glass-panel" style="padding: 20px; text-align: center; max-width: 90%;">
+                <h2 class="gradient-text">Our Memories</h2>
+                
+                <div class="friend-selector" style="margin-bottom: 20px;">
+                    <label for="friend-select">Choose a Friend:</label>
+                    <select id="friend-select" style="padding: 5px; border-radius: 5px; margin-left: 10px;">
+                        <option value="akarsh">Akarsh</option>
+                    </select>
+                </div>
+
+                <div class="memory-display">
+                    <!-- EXACT UPLOADED IMAGE NAME ADDED HERE TOO -->
+                    <img id="memory-image" src="ChatGPT Image Aug 2, 2026, 12_26_44 AM.png" alt="Memory" class="hero-image visible-on-load" style="width: 100%; max-width: 250px;">
+                    
+                    <audio id="memory-audio" loop>
+                        <source src="AQOS2ulR1QI375JXXb-OHYK52Kr6Ahai8DTRoYwFQfc6rAwmOQNn1Z_p9-VWNjqPErK6kKKZ1ZkByck_x0orHNuJ7tfROUUKdGL6ygM.mp3" type="audio/mpeg">
+                    </audio>
+                    <br>
+                    <button id="play-memory-music" class="btn primary-btn mt-2" style="font-size: 1rem; padding: 10px 20px;">Play Memory Music</button>
+                </div>
+            </section>
+            
+            <button id="go-to-letter" class="btn secondary-btn mt-2" style="margin-top: 20px;">Read My Letter <i class="fas fa-envelope-open-text"></i></button>
+        </section>
+
+        <!-- PAGE 5: Friendship Letter -->
+        <section id="page-5" class="page">
+            <div class="letter-wrapper glass-panel">
+                <div class="letter-paper">
+                    <p id="letter-content" class="handwritten-font"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- External Library for Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
